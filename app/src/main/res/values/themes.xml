@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme - Material 3 -->
-    <style name="Theme.ApuniliApp" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.MivalApp" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Primary -->
         <item name="colorPrimary">@color/md_theme_light_primary</item>
         <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
@@ -30,33 +30,98 @@
         <!-- Status bar -->
         <item name="android:statusBarColor">@color/md_theme_light_primary</item>
         <item name="android:navigationBarColor">@color/md_theme_light_surface</item>
+
+        <!-- Component defaults used by shell layouts -->
+        <item name="toolbarStyle">@style/Widget.Mival.Toolbar</item>
+        <item name="navigationViewStyle">@style/Widget.Mival.NavigationView</item>
     </style>
 
-    <style name="Theme.ApuniliApp.NoActionBar">
+    <style name="Theme.MivalApp.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.ApuniliApp.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar">
+    <style name="Theme.MivalApp.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar">
         <item name="android:textColorPrimary">@color/white</item>
         <item name="android:textColorSecondary">@color/white</item>
         <item name="actionMenuTextColor">@color/white</item>
     </style>
 
-    <style name="Theme.ApuniliApp.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
+    <style name="Theme.MivalApp.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
+
+    <!-- Overlay pour les dialogues centrés -->
+    <style name="ThemeOverlay.Mival.Dialog.Centered" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="materialAlertDialogTitlePanelStyle">@style/Widget.Mival.Dialog.Title.Centered</item>
+    </style>
+
+    <style name="Widget.Mival.Dialog.Title.Centered" parent="MaterialAlertDialog.Material3.Title.Panel">
+        <item name="android:gravity">center_horizontal</item>
+    </style>
 
     <!-- Card styles -->
-    <style name="Widget.Apunili.CardView" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardCornerRadius">16dp</item>
-        <item name="cardElevation">2dp</item>
+    <style name="Widget.Mival.CardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="cardElevation">@dimen/elevation_md</item>
+    </style>
+
+    <style name="Widget.Mival.CardView.Auth" parent="Widget.Mival.CardView">
+        <item name="cardCornerRadius">20dp</item>
     </style>
 
     <!-- Button styles -->
-    <style name="Widget.Apunili.Button" parent="Widget.Material3.Button">
-        <item name="cornerRadius">12dp</item>
+    <style name="Widget.Mival.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">@dimen/radius_md</item>
     </style>
 
-    <style name="Widget.Apunili.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="cornerRadius">12dp</item>
+    <style name="Widget.Mival.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">@dimen/radius_md</item>
+    </style>
+
+    <style name="Widget.Mival.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">?attr/colorPrimary</item>
+        <item name="titleTextColor">?attr/colorOnPrimary</item>
+        <item name="navigationIconTint">?attr/colorOnPrimary</item>
+        <item name="subtitleTextColor">?attr/colorOnPrimary</item>
+    </style>
+
+    <style name="Widget.Mival.NavigationView" parent="Widget.Material3.NavigationView">
+        <item name="itemIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="itemTextColor">?attr/colorOnSurface</item>
+        <item name="itemRippleColor">?attr/colorPrimaryContainer</item>
+        <item name="itemShapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Mival.NavigationItem</item>
+        <item name="itemShapeFillColor">?attr/colorSurfaceVariant</item>
+        <item name="itemShapeInsetStart">@dimen/spacing_sm</item>
+        <item name="itemShapeInsetEnd">@dimen/spacing_sm</item>
+        <item name="itemShapeInsetTop">@dimen/spacing_xs</item>
+        <item name="itemShapeInsetBottom">@dimen/spacing_xs</item>
+    </style>
+
+    <style name="Widget.Mival.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="itemIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="itemTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Mival.BottomNavigation.ActiveIndicator</item>
+    </style>
+
+    <style name="Widget.Mival.BottomNavigation.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">?attr/colorPrimaryContainer</item>
+        <item name="shapeAppearance">@style/ShapeAppearanceOverlay.Mival.NavigationItem</item>
+    </style>
+
+    <style name="TextAppearance.Mival.NavHeaderTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="TextAppearance.Mival.NavHeaderSubtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="TextAppearance.Mival.NavHeaderRole" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textColor">#B0FFFFFF</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Mival.NavigationItem" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_md</item>
     </style>
 </resources>

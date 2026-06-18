@@ -1,6 +1,17 @@
 <resources>
     <dimen name="fab_margin">16dp</dimen>
     <dimen name="fragment_horizontal_margin">16dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="elevation_sm">1dp</dimen>
+    <dimen name="elevation_md">2dp</dimen>
+    <dimen name="nav_header_height">184dp</dimen>
+    <dimen name="bottom_nav_elevation">8dp</dimen>
     <dimen name="item_transform_image_length">48dp</dimen>
     <dimen name="reflow_text_block_max_percent">1</dimen>
     <dimen name="reflow_text_block_horizontal_gap">8dp</dimen>

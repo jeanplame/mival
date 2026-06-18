@@ -1,7 +1,7 @@
 -- ═══════════════════════════════════════════════════════════════
 -- TOUT-EN-UN : Tables + Bucket Storage + Policies
 -- Copier-coller TOUT dans : SQL Editor → New Query → Run
--- Projet: vatydmnvdxhllofoxszl
+-- Projet: obkefuupgsdjxsvkypms
 -- ═══════════════════════════════════════════════════════════════
 
 -- 1. BUCKET STORAGE "media"

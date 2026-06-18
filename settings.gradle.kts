@@ -1,4 +1,4 @@
-pluginManagement {
+﻿pluginManagement {
     repositories {
         google {
             content {
@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "apuniliApp"
+rootProject.name = "mival"
 include(":app")
 // include(":shared") // Désactivé : module KMP non utilisé par l'app, incompatible avec AGP 9.x

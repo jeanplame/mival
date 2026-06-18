@@ -7,36 +7,40 @@
 
     <fragment
         android:id="@+id/nav_home"
-        android:name="com.example.apuniliapp.ui.home.HomeFragment"
+        android:name="com.example.mival.ui.home.HomeFragment"
         android:label="@string/menu_home"
         tools:layout="@layout/fragment_home">
 
         <action
             android:id="@+id/action_home_to_activity_detail"
             app:destination="@id/nav_activity_detail" />
+
+        <action
+            android:id="@+id/action_home_to_event_detail"
+            app:destination="@id/nav_event_detail" />
     </fragment>
 
     <fragment
         android:id="@+id/nav_about"
-        android:name="com.example.apuniliapp.ui.about.AboutFragment"
+        android:name="com.example.mival.ui.about.AboutFragment"
         android:label="@string/menu_about"
         tools:layout="@layout/fragment_about" />
 
     <fragment
         android:id="@+id/nav_structure"
-        android:name="com.example.apuniliapp.ui.structure.StructureFragment"
+        android:name="com.example.mival.ui.structure.StructureFragment"
         android:label="@string/menu_structure"
         tools:layout="@layout/fragment_structure" />
 
     <fragment
         android:id="@+id/nav_documents"
-        android:name="com.example.apuniliapp.ui.documents.DocumentsFragment"
+        android:name="com.example.mival.ui.documents.DocumentsFragment"
         android:label="@string/menu_documents"
         tools:layout="@layout/fragment_documents" />
 
     <fragment
         android:id="@+id/nav_activities"
-        android:name="com.example.apuniliapp.ui.activities.ActivitiesFragment"
+        android:name="com.example.mival.ui.activities.ActivitiesFragment"
         android:label="@string/menu_activities"
         tools:layout="@layout/fragment_activities">
 
@@ -47,7 +51,7 @@
 
     <fragment
         android:id="@+id/nav_activity_detail"
-        android:name="com.example.apuniliapp.ui.activities.ActivityDetailFragment"
+        android:name="com.example.mival.ui.activities.ActivityDetailFragment"
         android:label="@string/activity_detail_title"
         tools:layout="@layout/fragment_activity_detail">
 
@@ -59,19 +63,36 @@
 
     <fragment
         android:id="@+id/nav_events"
-        android:name="com.example.apuniliapp.ui.events.EventsFragment"
+        android:name="com.example.mival.ui.events.EventsFragment"
         android:label="@string/menu_events"
-        tools:layout="@layout/fragment_events" />
+        tools:layout="@layout/fragment_events">
+
+        <action
+            android:id="@+id/action_events_to_detail"
+            app:destination="@id/nav_event_detail" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_event_detail"
+        android:name="com.example.mival.ui.events.EventDetailFragment"
+        android:label="Détail événement"
+        tools:layout="@layout/fragment_event_detail">
+
+        <argument
+            android:name="eventId"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_gallery"
-        android:name="com.example.apuniliapp.ui.gallery.GalleryFragment"
+        android:name="com.example.mival.ui.gallery.GalleryFragment"
         android:label="@string/menu_gallery"
         tools:layout="@layout/fragment_gallery" />
 
     <fragment
         android:id="@+id/nav_membership"
-        android:name="com.example.apuniliapp.ui.membership.MembershipFragment"
+        android:name="com.example.mival.ui.membership.MembershipFragment"
         android:label="@string/menu_membership"
         tools:layout="@layout/fragment_membership">
         <action
@@ -81,7 +102,7 @@
 
     <fragment
         android:id="@+id/nav_member_dashboard"
-        android:name="com.example.apuniliapp.ui.membership.MemberDashboardFragment"
+        android:name="com.example.mival.ui.membership.MemberDashboardFragment"
         android:label="@string/member_dashboard_title"
         tools:layout="@layout/fragment_member_dashboard">
         <action
@@ -97,13 +118,13 @@
 
     <fragment
         android:id="@+id/nav_contact"
-        android:name="com.example.apuniliapp.ui.contact.ContactFragment"
+        android:name="com.example.mival.ui.contact.ContactFragment"
         android:label="@string/menu_contact"
         tools:layout="@layout/fragment_contact" />
 
     <fragment
         android:id="@+id/nav_login"
-        android:name="com.example.apuniliapp.ui.auth.LoginFragment"
+        android:name="com.example.mival.ui.auth.LoginFragment"
         android:label="@string/auth_login"
         tools:layout="@layout/fragment_login">
 
@@ -126,7 +147,7 @@
 
     <fragment
         android:id="@+id/nav_register"
-        android:name="com.example.apuniliapp.ui.auth.RegisterFragment"
+        android:name="com.example.mival.ui.auth.RegisterFragment"
         android:label="@string/auth_register"
         tools:layout="@layout/fragment_register">
 
@@ -145,13 +166,13 @@
 
     <fragment
         android:id="@+id/nav_settings"
-        android:name="com.example.apuniliapp.ui.settings.SettingsFragment"
+        android:name="com.example.mival.ui.settings.SettingsFragment"
         android:label="@string/menu_settings"
         tools:layout="@layout/fragment_settings" />
 
     <fragment
         android:id="@+id/nav_admin_dashboard"
-        android:name="com.example.apuniliapp.ui.admin.AdminDashboardFragment"
+        android:name="com.example.mival.ui.admin.AdminDashboardFragment"
         android:label="@string/admin_dashboard_title"
         tools:layout="@layout/fragment_admin_dashboard">
 
@@ -179,11 +200,14 @@
         <action
             android:id="@+id/action_dashboard_to_manage_publications"
             app:destination="@id/nav_admin_manage_publications" />
+        <action
+            android:id="@+id/action_dashboard_to_schools"
+            app:destination="@id/nav_admin_schools" />
     </fragment>
 
     <fragment
         android:id="@+id/nav_admin_manage_publications"
-        android:name="com.example.apuniliapp.ui.admin.AdminManagePublicationsFragment"
+        android:name="com.example.mival.ui.admin.AdminManagePublicationsFragment"
         android:label="Gérer les publications"
         tools:layout="@layout/fragment_admin_manage_publications">
         <action
@@ -193,52 +217,67 @@
 
     <fragment
         android:id="@+id/nav_admin_membership"
-        android:name="com.example.apuniliapp.ui.admin.AdminMembershipFragment"
+        android:name="com.example.mival.ui.admin.AdminMembershipFragment"
         android:label="@string/admin_membership_title"
-        tools:layout="@layout/fragment_admin_membership" />
+        tools:layout="@layout/fragment_admin_membership">
+        <action
+            android:id="@+id/action_admin_membership_to_viewer"
+            app:destination="@id/nav_document_viewer" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_admin_publish"
-        android:name="com.example.apuniliapp.ui.admin.AdminPublishFragment"
+        android:name="com.example.mival.ui.admin.AdminPublishFragment"
         android:label="@string/admin_publish_title"
         tools:layout="@layout/fragment_admin_publish" />
 
     <fragment
         android:id="@+id/nav_admin_documents"
-        android:name="com.example.apuniliapp.ui.admin.AdminDocumentsFragment"
+        android:name="com.example.mival.ui.admin.AdminDocumentsFragment"
         android:label="@string/admin_documents_title"
         tools:layout="@layout/fragment_admin_documents" />
 
     <fragment
         android:id="@+id/nav_admin_logs"
-        android:name="com.example.apuniliapp.ui.admin.AdminAuditLogsFragment"
+        android:name="com.example.mival.ui.admin.AdminAuditLogsFragment"
         android:label="@string/admin_logs_title"
         tools:layout="@layout/fragment_admin_audit_logs" />
 
     <fragment
         android:id="@+id/nav_admin_info"
-        android:name="com.example.apuniliapp.ui.admin.AdminInfoFragment"
+        android:name="com.example.mival.ui.admin.AdminInfoFragment"
         android:label="@string/admin_info_title"
         tools:layout="@layout/fragment_admin_info" />
 
     <fragment
         android:id="@+id/nav_admin_structure"
-        android:name="com.example.apuniliapp.ui.admin.AdminStructureFragment"
+        android:name="com.example.mival.ui.admin.AdminStructureFragment"
         android:label="@string/admin_structure_title"
         tools:layout="@layout/fragment_admin_structure" />
 
     <fragment
         android:id="@+id/nav_admin_gallery"
-        android:name="com.example.apuniliapp.ui.admin.AdminGalleryFragment"
+        android:name="com.example.mival.ui.admin.AdminGalleryFragment"
         android:label="@string/admin_gallery_title"
         tools:layout="@layout/fragment_admin_gallery" />
+
+    <!-- ===== COMMON VIEWER ===== -->
+    <fragment
+        android:id="@+id/nav_document_viewer"
+        android:name="com.example.mival.ui.common.DocumentViewerFragment"
+        android:label="Visualisation"
+        tools:layout="@layout/fragment_document_viewer">
+        <argument
+            android:name="url"
+            app:argType="string" />
+    </fragment>
 
     <!-- ===== MEMBER DASHBOARD FRAGMENTS ===== -->
 
     <!-- Member Settings Fragment -->
     <fragment
         android:id="@+id/nav_member_settings"
-        android:name="com.example.apuniliapp.ui.membership.MemberSettingsFragment"
+        android:name="com.example.mival.ui.membership.MemberSettingsFragment"
         android:label="@string/menu_settings"
         tools:layout="@layout/fragment_member_settings">
         <action
@@ -251,15 +290,22 @@
     <!-- Member Profile Edit Fragment -->
     <fragment
         android:id="@+id/nav_member_profile_edit"
-        android:name="com.example.apuniliapp.ui.membership.MemberProfileEditFragment"
+        android:name="com.example.mival.ui.membership.MemberProfileEditFragment"
         android:label="@string/member_profile"
         tools:layout="@layout/fragment_member_profile_edit" />
 
     <!-- Member History Detail Fragment -->
     <fragment
         android:id="@+id/nav_member_history_detail"
-        android:name="com.example.apuniliapp.ui.membership.MemberHistoryDetailFragment"
+        android:name="com.example.mival.ui.membership.MemberHistoryDetailFragment"
         android:label="@string/membership_history"
         tools:layout="@layout/fragment_member_history_detail" />
+
+    <!-- Admin Schools Management Fragment -->
+    <fragment
+        android:id="@+id/nav_admin_schools"
+        android:name="com.example.mival.ui.admin.AdminSchoolManagementFragment"
+        android:label="@string/admin_schools_title"
+        tools:layout="@layout/fragment_admin_school_management" />
 
 </navigation>

@@ -11,15 +11,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/colorPrimary"
-        app:elevation="0dp">
+        app:elevation="@dimen/elevation_sm">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
+            style="@style/Widget.Mival.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:navigationIconTint="@color/white"
-            app:titleTextColor="@color/white"
-            app:popupTheme="@style/Theme.ApuniliApp.PopupOverlay" />
+            app:popupTheme="@style/Theme.MivalApp.PopupOverlay" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

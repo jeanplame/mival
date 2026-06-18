@@ -10,14 +10,14 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/Theme.ApuniliApp.AppBarOverlay"
+        android:theme="@style/Theme.MivalApp.AppBarOverlay"
         app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:popupTheme="@style/Theme.ApuniliApp.PopupOverlay" />
+            app:popupTheme="@style/Theme.MivalApp.PopupOverlay" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

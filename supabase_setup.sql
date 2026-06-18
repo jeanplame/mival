@@ -1,7 +1,9 @@
--- ═══════════════════════════════════════════════════════════════════════
--- SCRIPT SQL COMPLET — Supabase Setup pour Apunili ASBL
+﻿-- ═══════════════════════════════════════════════════════════════════════════
+-- SCRIPT SQL COMPLET — Supabase Setup pour Mival ASBL
 -- À exécuter dans : Supabase Dashboard → SQL Editor → New Query
--- ═══════════════════════════════════════════════════════════════════════
+-- ═══════════════════════════════════════════════════════════════════════════
+--
+-- ⚠️ Ce script est IDEMPOTENT : il peut être ré-exécuté sans erreur.
 --
 -- ⚠️ IMPORTANT — AVANT d'exécuter ce script :
 --   1. Authentication → Providers → Email → ACTIVER
@@ -10,11 +12,11 @@
 --      DÉCOCHER "Enable email confirmations" (pour le développement)
 --      OU : Authentication → Settings → "Confirm email" → OFF
 --
--- ═══════════════════════════════════════════════════════════════════════
+-- ═══════════════════════════════════════════════════════════════════════════
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 1. TABLE: users
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS users (
     id                  TEXT PRIMARY KEY,
     email               TEXT NOT NULL DEFAULT '',
@@ -28,20 +30,21 @@ CREATE TABLE IF NOT EXISTS users (
 
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 
--- Tout le monde peut lire les profils
+DROP POLICY IF EXISTS "users_select_all" ON users;
 CREATE POLICY "users_select_all" ON users
     FOR SELECT USING (true);
 
--- Les utilisateurs connectés peuvent insérer/mettre à jour leur propre profil
+DROP POLICY IF EXISTS "users_insert_own" ON users;
 CREATE POLICY "users_insert_own" ON users
     FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "users_update_own" ON users;
 CREATE POLICY "users_update_own" ON users
     FOR UPDATE USING (true);
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 2. TABLE: activities
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS activities (
     id          TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
     title       TEXT NOT NULL DEFAULT '',
@@ -55,21 +58,25 @@ CREATE TABLE IF NOT EXISTS activities (
 
 ALTER TABLE activities ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "activities_select_all" ON activities;
 CREATE POLICY "activities_select_all" ON activities
     FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "activities_insert_auth" ON activities;
 CREATE POLICY "activities_insert_auth" ON activities
     FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "activities_update_auth" ON activities;
 CREATE POLICY "activities_update_auth" ON activities
     FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "activities_delete_auth" ON activities;
 CREATE POLICY "activities_delete_auth" ON activities
     FOR DELETE USING (true);
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 3. TABLE: events
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS events (
     id          TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
     title       TEXT NOT NULL DEFAULT '',
@@ -83,21 +90,25 @@ CREATE TABLE IF NOT EXISTS events (
 
 ALTER TABLE events ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "events_select_all" ON events;
 CREATE POLICY "events_select_all" ON events
     FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "events_insert_auth" ON events;
 CREATE POLICY "events_insert_auth" ON events
     FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "events_update_auth" ON events;
 CREATE POLICY "events_update_auth" ON events
     FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "events_delete_auth" ON events;
 CREATE POLICY "events_delete_auth" ON events
     FOR DELETE USING (true);
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 4. TABLE: documents
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS documents (
     id          TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
     title       TEXT NOT NULL DEFAULT '',
@@ -111,21 +122,25 @@ CREATE TABLE IF NOT EXISTS documents (
 
 ALTER TABLE documents ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "documents_select_all" ON documents;
 CREATE POLICY "documents_select_all" ON documents
     FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "documents_insert_auth" ON documents;
 CREATE POLICY "documents_insert_auth" ON documents
     FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "documents_update_auth" ON documents;
 CREATE POLICY "documents_update_auth" ON documents
     FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "documents_delete_auth" ON documents;
 CREATE POLICY "documents_delete_auth" ON documents
     FOR DELETE USING (true);
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 5. TABLE: gallery
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS gallery (
     id          TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
     title       TEXT NOT NULL DEFAULT '',
@@ -140,34 +155,37 @@ CREATE TABLE IF NOT EXISTS gallery (
 
 ALTER TABLE gallery ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "gallery_select_all" ON gallery;
 CREATE POLICY "gallery_select_all" ON gallery
     FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "gallery_insert_auth" ON gallery;
 CREATE POLICY "gallery_insert_auth" ON gallery
     FOR INSERT WITH CHECK (true);
 
-CREATE POLICY "gallery_update_auth" ON gallery
+DROP POLICY IF EXISTS "gallery_update_auth" ON gallery
     FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "gallery_delete_auth" ON gallery;
 CREATE POLICY "gallery_delete_auth" ON gallery
     FOR DELETE USING (true);
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 6. TABLE: membership_requests
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS membership_requests (
     id                TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
+    user_id           TEXT NOT NULL DEFAULT '',
     lastname          TEXT NOT NULL DEFAULT '',
     postname          TEXT NOT NULL DEFAULT '',
     firstname         TEXT NOT NULL DEFAULT '',
     gender            TEXT NOT NULL DEFAULT '',
-    birthdate         TEXT NOT NULL DEFAULT '',
+    department        TEXT NOT NULL DEFAULT '',
+    edition           TEXT NOT NULL DEFAULT '',
     address           TEXT NOT NULL DEFAULT '',
     phone             TEXT NOT NULL DEFAULT '',
     email             TEXT NOT NULL DEFAULT '',
-    profession        TEXT NOT NULL DEFAULT '',
     photo_url         TEXT NOT NULL DEFAULT '',
-    id_card_url       TEXT NOT NULL DEFAULT '',
     accepted_statutes BOOLEAN NOT NULL DEFAULT FALSE,
     accepted_roi      BOOLEAN NOT NULL DEFAULT FALSE,
     accepted_values   BOOLEAN NOT NULL DEFAULT FALSE,
@@ -178,23 +196,32 @@ CREATE TABLE IF NOT EXISTS membership_requests (
     created_at        BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW()) * 1000)::BIGINT
 );
 
+-- Migration : ajouter les nouvelles colonnes si la table existait déjà avec l'ancien schéma
+ALTER TABLE membership_requests ADD COLUMN IF NOT EXISTS user_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE membership_requests ADD COLUMN IF NOT EXISTS department TEXT NOT NULL DEFAULT '';
+ALTER TABLE membership_requests ADD COLUMN IF NOT EXISTS edition TEXT NOT NULL DEFAULT '';
+
 ALTER TABLE membership_requests ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "membership_select_all" ON membership_requests;
 CREATE POLICY "membership_select_all" ON membership_requests
     FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "membership_insert_auth" ON membership_requests;
 CREATE POLICY "membership_insert_auth" ON membership_requests
     FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "membership_update_auth" ON membership_requests;
 CREATE POLICY "membership_update_auth" ON membership_requests
     FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "membership_delete_auth" ON membership_requests;
 CREATE POLICY "membership_delete_auth" ON membership_requests
     FOR DELETE USING (true);
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 7. TABLE: organization
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS organization (
     id            TEXT PRIMARY KEY DEFAULT '1',
     name          TEXT NOT NULL DEFAULT '',
@@ -213,18 +240,21 @@ CREATE TABLE IF NOT EXISTS organization (
 
 ALTER TABLE organization ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "organization_select_all" ON organization;
 CREATE POLICY "organization_select_all" ON organization
     FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "organization_insert_auth" ON organization;
 CREATE POLICY "organization_insert_auth" ON organization
     FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "organization_update_auth" ON organization;
 CREATE POLICY "organization_update_auth" ON organization
     FOR UPDATE USING (true);
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 8. TABLE: team_members
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS team_members (
     id         TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
     firstname  TEXT NOT NULL DEFAULT '',
@@ -240,21 +270,25 @@ CREATE TABLE IF NOT EXISTS team_members (
 
 ALTER TABLE team_members ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "team_members_select_all" ON team_members;
 CREATE POLICY "team_members_select_all" ON team_members
     FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "team_members_insert_auth" ON team_members;
 CREATE POLICY "team_members_insert_auth" ON team_members
     FOR INSERT WITH CHECK (true);
 
+DROP POLICY IF EXISTS "team_members_update_auth" ON team_members;
 CREATE POLICY "team_members_update_auth" ON team_members
     FOR UPDATE USING (true);
 
+DROP POLICY IF EXISTS "team_members_delete_auth" ON team_members;
 CREATE POLICY "team_members_delete_auth" ON team_members
     FOR DELETE USING (true);
 
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 -- 9. TABLE: audit_logs
--- ════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS audit_logs (
     id        TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
     user_id   TEXT NOT NULL DEFAULT '',
@@ -266,14 +300,71 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "audit_logs_select_all" ON audit_logs;
 CREATE POLICY "audit_logs_select_all" ON audit_logs
     FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "audit_logs_insert_auth" ON audit_logs;
 CREATE POLICY "audit_logs_insert_auth" ON audit_logs
     FOR INSERT WITH CHECK (true);
 
--- ═══════════════════════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════
+-- 10. TABLE: membership_history (pour le suivi)
+-- ══════════════════════════════════════════════════
+CREATE TABLE IF NOT EXISTS membership_history (
+    id          TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
+    user_id     TEXT NOT NULL DEFAULT '',
+    event_type  TEXT NOT NULL DEFAULT '',
+    description TEXT NOT NULL DEFAULT '',
+    created_by  TEXT NOT NULL DEFAULT 'SYSTEM',
+    created_at  BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW()) * 1000)::BIGINT
+);
+
+ALTER TABLE membership_history ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "membership_history_select_all" ON membership_history;
+CREATE POLICY "membership_history_select_all" ON membership_history
+    FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "membership_history_insert_auth" ON membership_history;
+CREATE POLICY "membership_history_insert_auth" ON membership_history
+    FOR INSERT WITH CHECK (true);
+
+-- ══════════════════════════════════════════════════
+-- 11. TABLE: contact_messages (messages du formulaire contact)
+-- ══════════════════════════════════════════════════
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id         TEXT PRIMARY KEY DEFAULT gen_random_uuid()::TEXT,
+    name       TEXT NOT NULL DEFAULT '',
+    email      TEXT NOT NULL DEFAULT '',
+    subject    TEXT NOT NULL DEFAULT '',
+    message    TEXT NOT NULL DEFAULT '',
+    is_read    BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW()) * 1000)::BIGINT
+);
+
+ALTER TABLE contact_messages ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "contact_messages_select_all" ON contact_messages;
+CREATE POLICY "contact_messages_select_all" ON contact_messages
+    FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "contact_messages_insert_all" ON contact_messages;
+CREATE POLICY "contact_messages_insert_all" ON contact_messages
+    FOR INSERT WITH CHECK (true);
+
+DROP POLICY IF EXISTS "contact_messages_update_auth" ON contact_messages;
+CREATE POLICY "contact_messages_update_auth" ON contact_messages
+    FOR UPDATE USING (true);
+
+DROP POLICY IF EXISTS "contact_messages_delete_auth" ON contact_messages;
+CREATE POLICY "contact_messages_delete_auth" ON contact_messages
+    FOR DELETE USING (true);
+
+-- ═══════════════════════════════════════════════════════════════════════════
 -- ✅ TABLES CRÉÉES !
+--
+-- Ce script est IDEMPOTENT : vous pouvez le ré-exécuter sans erreur.
 --
 -- Il reste 2 choses à faire MANUELLEMENT dans le Dashboard :
 --
@@ -290,6 +381,5 @@ CREATE POLICY "audit_logs_insert_auth" ON audit_logs
 --    2. Dashboard → Authentication → Settings → "Confirm email" → DÉSACTIVÉ
 --
 -- Ensuite lancez l'app → le Seeder crée les données de test.
--- Connectez-vous avec : admin@apunili.com / admin123
--- ═══════════════════════════════════════════════════════════════════════
-
+-- Connectez-vous avec : admin@mival.com / admin123
+-- ═══════════════════════════════════════════════════════════════════════════

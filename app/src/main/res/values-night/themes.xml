@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Dark application theme - Material 3 -->
-    <style name="Theme.ApuniliApp" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.MivalApp" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Primary -->
         <item name="colorPrimary">@color/md_theme_dark_primary</item>
         <item name="colorOnPrimary">@color/md_theme_dark_onPrimary</item>
@@ -30,5 +30,17 @@
         <!-- Status bar -->
         <item name="android:statusBarColor">@color/md_theme_dark_surface</item>
         <item name="android:navigationBarColor">@color/md_theme_dark_surface</item>
+
+        <!-- Component defaults used by shell layouts -->
+        <item name="toolbarStyle">@style/Widget.Mival.Toolbar.Dark</item>
+        <item name="navigationViewStyle">@style/Widget.Mival.NavigationView</item>
+    </style>
+
+    <!-- Dark Toolbar Style -->
+    <style name="Widget.Mival.Toolbar.Dark" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/md_theme_dark_surface</item>
+        <item name="titleTextColor">@color/md_theme_dark_onSurface</item>
+        <item name="navigationIconTint">@color/md_theme_dark_onSurface</item>
+        <item name="subtitleTextColor">@color/md_theme_dark_onSurfaceVariant</item>
     </style>
 </resources>

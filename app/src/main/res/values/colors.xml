@@ -1,92 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Palette Apunili - Bleu professionnel avec accents verts -->
-    <color name="md_theme_light_primary">#1565C0</color>
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- Palette MIVAL / UNILI-RDC — Turquoise / Teal / Or            -->
+    <!-- Inspirée du logo : cyan-turquoise en dominante, or en accent  -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+
+    <!-- ── Light Theme ─────────────────────────────────────────────── -->
+    <color name="md_theme_light_primary">#00838F</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
-    <color name="md_theme_light_primaryContainer">#D1E4FF</color>
-    <color name="md_theme_light_onPrimaryContainer">#001D36</color>
-    <color name="md_theme_light_secondary">#2E7D32</color>
+    <color name="md_theme_light_primaryContainer">#B2EBF2</color>
+    <color name="md_theme_light_onPrimaryContainer">#00363D</color>
+
+    <color name="md_theme_light_secondary">#00695C</color>
     <color name="md_theme_light_onSecondary">#FFFFFF</color>
-    <color name="md_theme_light_secondaryContainer">#C8E6C9</color>
-    <color name="md_theme_light_onSecondaryContainer">#002106</color>
-    <color name="md_theme_light_tertiary">#FF8F00</color>
+    <color name="md_theme_light_secondaryContainer">#B2DFDB</color>
+    <color name="md_theme_light_onSecondaryContainer">#00251E</color>
+
+    <color name="md_theme_light_tertiary">#F9A825</color>
     <color name="md_theme_light_onTertiary">#FFFFFF</color>
-    <color name="md_theme_light_tertiaryContainer">#FFECB3</color>
-    <color name="md_theme_light_onTertiaryContainer">#2E1500</color>
+    <color name="md_theme_light_tertiaryContainer">#FFF8E1</color>
+    <color name="md_theme_light_onTertiaryContainer">#3E2800</color>
+
     <color name="md_theme_light_error">#BA1A1A</color>
     <color name="md_theme_light_onError">#FFFFFF</color>
-    <color name="md_theme_light_background">#FAFCFF</color>
-    <color name="md_theme_light_onBackground">#1A1C1E</color>
-    <color name="md_theme_light_surface">#FAFCFF</color>
-    <color name="md_theme_light_onSurface">#1A1C1E</color>
-    <color name="md_theme_light_surfaceVariant">#E0E2EC</color>
-    <color name="md_theme_light_onSurfaceVariant">#44474F</color>
-    <color name="md_theme_light_outline">#74777F</color>
 
-    <!-- Dark theme -->
-    <color name="md_theme_dark_primary">#A0CAFF</color>
-    <color name="md_theme_dark_onPrimary">#003258</color>
-    <color name="md_theme_dark_primaryContainer">#00497D</color>
-    <color name="md_theme_dark_onPrimaryContainer">#D1E4FF</color>
-    <color name="md_theme_dark_secondary">#81C784</color>
-    <color name="md_theme_dark_onSecondary">#003910</color>
-    <color name="md_theme_dark_secondaryContainer">#1B5E20</color>
-    <color name="md_theme_dark_onSecondaryContainer">#C8E6C9</color>
-    <color name="md_theme_dark_tertiary">#FFB74D</color>
+    <color name="md_theme_light_background">#F5FDFE</color>
+    <color name="md_theme_light_onBackground">#1A1C1E</color>
+    <color name="md_theme_light_surface">#F5FDFE</color>
+    <color name="md_theme_light_onSurface">#1A1C1E</color>
+    <color name="md_theme_light_surfaceVariant">#DCF0F2</color>
+    <color name="md_theme_light_onSurfaceVariant">#3D4E50</color>
+    <color name="md_theme_light_outline">#6F8385</color>
+
+    <!-- ── Dark Theme ──────────────────────────────────────────────── -->
+    <color name="md_theme_dark_primary">#80DEEA</color>
+    <color name="md_theme_dark_onPrimary">#003A42</color>
+    <color name="md_theme_dark_primaryContainer">#006064</color>
+    <color name="md_theme_dark_onPrimaryContainer">#B2EBF2</color>
+
+    <color name="md_theme_dark_secondary">#80CBC4</color>
+    <color name="md_theme_dark_onSecondary">#00352E</color>
+    <color name="md_theme_dark_secondaryContainer">#004D40</color>
+    <color name="md_theme_dark_onSecondaryContainer">#B2DFDB</color>
+
+    <color name="md_theme_dark_tertiary">#FFD54F</color>
     <color name="md_theme_dark_onTertiary">#462B00</color>
-    <color name="md_theme_dark_tertiaryContainer">#633F00</color>
+    <color name="md_theme_dark_tertiaryContainer">#795548</color>
     <color name="md_theme_dark_onTertiaryContainer">#FFECB3</color>
+
     <color name="md_theme_dark_error">#FFB4AB</color>
     <color name="md_theme_dark_onError">#690005</color>
+
     <color name="md_theme_dark_background">#1A1C1E</color>
     <color name="md_theme_dark_onBackground">#E2E2E6</color>
     <color name="md_theme_dark_surface">#1A1C1E</color>
     <color name="md_theme_dark_onSurface">#E2E2E6</color>
-    <color name="md_theme_dark_surfaceVariant">#44474F</color>
-    <color name="md_theme_dark_onSurfaceVariant">#C4C6D0</color>
-    <color name="md_theme_dark_outline">#8E9099</color>
+    <color name="md_theme_dark_surfaceVariant">#3D4E50</color>
+    <color name="md_theme_dark_onSurfaceVariant">#C0D0D2</color>
+    <color name="md_theme_dark_outline">#8A9A9C</color>
 
-    <!-- Utility -->
+    <!-- ── Utility ─────────────────────────────────────────────────── -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Membership Status Colors -->
-    <color name="status_accepted">#4CAF50</color>
-    <color name="status_active">#4CAF50</color>
-    <color name="status_pending">#FF9800</color>
-    <color name="status_rejected">#F44336</color>
+    <!-- ── MIVAL Brand Colors (for direct usage) ───────────────────── -->
+    <color name="mival_cyan_dark">#006064</color>
+    <color name="mival_cyan">#00838F</color>
+    <color name="mival_cyan_light">#00ACC1</color>
+    <color name="mival_teal_dark">#004D40</color>
+    <color name="mival_teal">#00695C</color>
+    <color name="mival_teal_light">#00897B</color>
+    <color name="mival_gold_dark">#F57F17</color>
+    <color name="mival_gold">#F9A825</color>
+    <color name="mival_gold_light">#FDD835</color>
 
-    <!-- Member Benefits Icons -->
-    <color name="member_benefit_icon_gallery">#2196F3</color>
-    <color name="member_benefit_icon_document">#FF6F00</color>
-    <color name="member_benefit_icon_event">#9C27B0</color>
-    <color name="member_benefit_icon_certificate">#00796B</color>
-    <color name="member_benefit_icon_network">#D32F2F</color>
-    <color name="member_benefit_icon_priority">#F57C00</color>
+    <!-- ── Membership Status Colors ────────────────────────────────── -->
+    <color name="status_accepted">#00897B</color>
+    <color name="status_active">#00897B</color>
+    <color name="status_pending">#F9A825</color>
+    <color name="status_rejected">#D32F2F</color>
 
-    <!-- Dashboard Colors - Backgrounds for Benefits -->
-    <color name="benefit_gallery">#2196F3</color>
-    <color name="benefit_documents">#FF6F00</color>
-    <color name="benefit_events">#9C27B0</color>
-    <color name="benefit_certificate">#00796B</color>
-    <color name="benefit_profile">#D32F2F</color>
-    <color name="benefit_history">#F57C00</color>
+    <!-- ── Member Benefits Icons ───────────────────────────────────── -->
+    <color name="member_benefit_icon_gallery">#00838F</color>
+    <color name="member_benefit_icon_document">#F9A825</color>
+    <color name="member_benefit_icon_event">#00695C</color>
+    <color name="member_benefit_icon_certificate">#00897B</color>
+    <color name="member_benefit_icon_network">#006064</color>
+    <color name="member_benefit_icon_priority">#F57F17</color>
 
-    <!-- Benefit Card Backgrounds (light) -->
-    <color name="benefit_gallery_bg">#E3F2FD</color>
-    <color name="benefit_documents_bg">#FFE0B2</color>
-    <color name="benefit_events_bg">#F3E5F5</color>
+    <!-- ── Dashboard Colors ────────────────────────────────────────── -->
+    <color name="benefit_gallery">#00838F</color>
+    <color name="benefit_documents">#F9A825</color>
+    <color name="benefit_events">#00695C</color>
+    <color name="benefit_certificate">#00897B</color>
+    <color name="benefit_profile">#006064</color>
+    <color name="benefit_history">#F57F17</color>
+
+    <!-- ── Benefit Card Backgrounds (light) ────────────────────────── -->
+    <color name="benefit_gallery_bg">#E0F7FA</color>
+    <color name="benefit_documents_bg">#FFF8E1</color>
+    <color name="benefit_events_bg">#E0F2F1</color>
     <color name="benefit_certificate_bg">#E0F2F1</color>
-    <color name="benefit_profile_bg">#FFEBEE</color>
-    <color name="benefit_history_bg">#FFF3E0</color>
+    <color name="benefit_profile_bg">#E0F7FA</color>
+    <color name="benefit_history_bg">#FFF8E1</color>
 
-    <!-- Dashboard Specific -->
-    <color name="dashboard_primary_light">#E8F5E9</color>
-    <color name="dashboard_primary_dark">#1B5E20</color>
+    <!-- ── Dashboard Specific ──────────────────────────────────────── -->
+    <color name="dashboard_primary_light">#E0F7FA</color>
+    <color name="dashboard_primary_dark">#006064</color>
     <color name="member_card_background">#F5F5F5</color>
     <color name="text_muted">#757575</color>
     <color name="text_secondary">#9E9E9E</color>
 
-    <!-- Hero Section -->
+    <!-- ── Hero Section ────────────────────────────────────────────── -->
     <color name="hero_overlay">#80000000</color>
 </resources>

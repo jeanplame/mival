@@ -1,11 +1,11 @@
-plugins {
+﻿plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidKmpLib)
 }
 
 kotlin {
     androidTarget {
-        namespace = "com.example.apuniliapp.shared"
+        namespace = "com.example.mival.shared"
         compileSdk = 35
         minSdk = 24
 

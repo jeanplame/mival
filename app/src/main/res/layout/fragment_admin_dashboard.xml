@@ -194,7 +194,7 @@
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                        android:textColor="#FF6D00"
+                        android:textColor="@color/md_theme_light_tertiary"
                         android:textStyle="bold" />
 
                     <TextView
@@ -226,7 +226,7 @@
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                        android:textColor="#7B1FA2"
+                        android:textColor="@color/mival_cyan_light"
                         android:textStyle="bold" />
 
                     <TextView
@@ -258,7 +258,7 @@
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                        android:textColor="#00838F"
+                        android:textColor="@color/md_theme_light_primary"
                         android:textStyle="bold" />
 
                     <TextView
@@ -268,12 +268,44 @@
                         android:textAppearance="?attr/textAppearanceLabelSmall" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/tv_stat_total_users"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="@color/mival_teal"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Utilisateurs"
+                        android:textAppearance="?attr/textAppearanceLabelSmall" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
         <!-- Carte : Adhésions -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_manage_memberships"
-            style="@style/Widget.Apunili.CardView"
+            style="@style/Widget.Mival.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
@@ -325,7 +357,7 @@
         <!-- Carte : Gérer les publications (activités & événements) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_manage_publications"
-            style="@style/Widget.Apunili.CardView"
+            style="@style/Widget.Mival.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
@@ -377,7 +409,7 @@
         <!-- Carte : Publier (nouveau contenu) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_publish_content"
-            style="@style/Widget.Apunili.CardView"
+            style="@style/Widget.Mival.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
@@ -429,7 +461,7 @@
         <!-- Carte : Documents -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_manage_docs"
-            style="@style/Widget.Apunili.CardView"
+            style="@style/Widget.Mival.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
@@ -481,7 +513,7 @@
         <!-- Carte : Journaux -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_view_logs"
-            style="@style/Widget.Apunili.CardView"
+            style="@style/Widget.Mival.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
@@ -543,7 +575,7 @@
         <!-- Carte : Informations -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_manage_info"
-            style="@style/Widget.Apunili.CardView"
+            style="@style/Widget.Mival.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
@@ -595,7 +627,7 @@
         <!-- Carte : Structure -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_manage_structure"
-            style="@style/Widget.Apunili.CardView"
+            style="@style/Widget.Mival.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
@@ -647,7 +679,7 @@
         <!-- Carte : Galerie -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_manage_gallery"
-            style="@style/Widget.Apunili.CardView"
+            style="@style/Widget.Mival.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
@@ -693,6 +725,115 @@
                     android:layout_height="24dp"
                     android:src="@drawable/ic_chevron_right"
                     app:tint="?attr/colorOutline" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Carte : Messages de contact -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_contact_messages"
+            style="@style/Widget.Mival.CardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="20dp">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_contact_mail"
+                    app:tint="@color/md_theme_light_tertiary"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_card_contact_messages"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_contact_messages_count"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_card_contact_messages_desc"
+                        android:textAppearance="?attr/textAppearanceBodySmall" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="?attr/colorOutline"
+                    android:contentDescription="@null" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Carte : Gestion des écoles -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_schools"
+            style="@style/Widget.Mival.CardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="20dp">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_info"
+                    app:tint="@color/md_theme_light_secondary"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_schools_title"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Gérer les écoles et facultés"
+                        android:textAppearance="?attr/textAppearanceBodySmall" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="?attr/colorOutline"
+                    android:contentDescription="@null" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
